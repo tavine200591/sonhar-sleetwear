@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Sonhar SleetWear - Sistema</title>
+
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -18,7 +19,7 @@
       background: white;
       padding: 30px;
       border-radius: 12px;
-      width: 350px;
+      width: 360px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.2);
       text-align: center;
     }
@@ -26,6 +27,7 @@
     h1 {
       color: #1e3c72;
       margin-bottom: 20px;
+      font-size: 22px;
     }
 
     input {
@@ -76,27 +78,31 @@
     }
   </style>
 </head>
+
 <body>
 
-  <!-- LOGIN -->
-  <div class="container" id="login">
-    <h1>Sonhar SleetWear</h1>
-    <input type="text" id="nome" placeholder="Nome do funcionário">
-    <input type="password" id="senha" placeholder="Senha">
-    <button onclick="entrar()">Entrar</button>
-    <div id="msgLogin"></div>
-  </div>
+<!-- LOGIN -->
+<div class="container" id="login">
+  <h1>Sonhar SleetWear</h1>
+  <input type="text" id="nome" placeholder="Nome do funcionário">
+  <input type="password" id="senha" placeholder="Senha">
+  <button onclick="entrar()">Entrar</button>
+  <div id="msgLogin"></div>
+</div>
 
-  <!-- FORNECEDORES -->
-  <div class="container hidden" id="fornecedor">
-    <h1>Consulta de Fornecedor</h1>
-    <input type="text" id="idFornecedor" placeholder="Digite o ID do fornecedor">
-    <button onclick="buscar()">Buscar</button>
-    <div id="msgFornecedor"></div>
-    <div id="resultado" class="resultado"></div>
-  </div>
+<!-- FORNECEDORES -->
+<div class="container hidden" id="fornecedor">
+  <h1>Consulta de Fornecedor</h1>
+  <input type="text" id="idFornecedor" placeholder="Digite o ID do fornecedor">
+  <button onclick="buscar()">Buscar</button>
+
+  <div id="msgFornecedor"></div>
+  <div id="resultado" class="resultado"></div>
+</div>
 
 <script>
+  let vendasExtras = "";
+
   function entrar() {
     const nome = document.getElementById("nome").value;
     const senha = document.getElementById("senha").value;
@@ -104,7 +110,7 @@
 
     if (nome && senha) {
       msg.innerHTML = "<p class='sucesso'>Login realizado com sucesso!</p>";
-      
+
       setTimeout(() => {
         document.getElementById("login").classList.add("hidden");
         document.getElementById("fornecedor").classList.remove("hidden");
@@ -128,6 +134,22 @@
         • 12/02/2026 - R$ 5.200,00<br>
         • 28/01/2026 - R$ 3.800,00<br>
         • 10/01/2026 - R$ 6.100,00
+        <br><br>
+        <button onclick="verMais()">Ver mais vendas</button>
+      `;
+
+      vendasExtras = `
+        <br><strong>Histórico adicional:</strong><br><br>
+        • 20/12/2025 - R$ 4.900,00<br>
+        • 05/12/2025 - R$ 3.200,00<br>
+        • 18/11/2025 - R$ 6.700,00<br>
+        • 02/11/2025 - R$ 2.800,00<br>
+        • 15/10/2025 - R$ 5.500,00<br>
+        • 01/10/2025 - R$ 4.300,00<br>
+        • 20/09/2025 - R$ 3.900,00<br>
+        • 05/09/2025 - R$ 6.200,00<br>
+        • 18/08/2025 - R$ 4.600,00<br>
+        • 01/08/2025 - R$ 5.100,00
       `;
     } 
     else if (id === "ID150") {
@@ -137,6 +159,22 @@
         • 15/02/2026 - R$ 4.500,00<br>
         • 02/02/2026 - R$ 2.900,00<br>
         • 20/01/2026 - R$ 5.700,00
+        <br><br>
+        <button onclick="verMais()">Ver mais vendas</button>
+      `;
+
+      vendasExtras = `
+        <br><strong>Histórico adicional:</strong><br><br>
+        • 22/12/2025 - R$ 3.800,00<br>
+        • 10/12/2025 - R$ 4.100,00<br>
+        • 25/11/2025 - R$ 5.200,00<br>
+        • 08/11/2025 - R$ 3.300,00<br>
+        • 20/10/2025 - R$ 4.900,00<br>
+        • 05/10/2025 - R$ 2.700,00<br>
+        • 18/09/2025 - R$ 5.600,00<br>
+        • 02/09/2025 - R$ 3.400,00<br>
+        • 15/08/2025 - R$ 4.800,00<br>
+        • 01/08/2025 - R$ 3.900,00
       `;
     } 
     else if (id === "ID200") {
@@ -146,6 +184,22 @@
         • 18/02/2026 - R$ 7.300,00<br>
         • 05/02/2026 - R$ 4.200,00<br>
         • 25/01/2026 - R$ 6.800,00
+        <br><br>
+        <button onclick="verMais()">Ver mais vendas</button>
+      `;
+
+      vendasExtras = `
+        <br><strong>Histórico adicional:</strong><br><br>
+        • 22/12/2025 - R$ 6.100,00<br>
+        • 10/12/2025 - R$ 5.400,00<br>
+        • 25/11/2025 - R$ 7.000,00<br>
+        • 08/11/2025 - R$ 4.600,00<br>
+        • 20/10/2025 - R$ 6.300,00<br>
+        • 05/10/2025 - R$ 5.100,00<br>
+        • 18/09/2025 - R$ 6.800,00<br>
+        • 02/09/2025 - R$ 4.900,00<br>
+        • 15/08/2025 - R$ 5.700,00<br>
+        • 01/08/2025 - R$ 6.200,00
       `;
     } 
     else {
@@ -155,6 +209,11 @@
     }
 
     resultado.innerHTML = conteudo;
+  }
+
+  function verMais() {
+    const resultado = document.getElementById("resultado");
+    resultado.innerHTML += vendasExtras;
   }
 </script>
 
